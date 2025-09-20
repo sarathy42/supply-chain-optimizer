@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Supply Chain Optimizer</div>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#optimization">Optimization</a></li>
+                <li><a href="#orders">Orders</a></li>
+                <li><a href="#inventory">Inventory</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="dashboard">
+            <h1>Supply Chain Dashboard</h1>
+            <div class="dashboard">
+                <div class="card">
+                    <h2>Route Optimization</h2>
+                    <div class="form-group">
+                        <label for="start-location">Start Location</label>
+                        <select id="start-location">
+                            <option value="New York">New York</option>
+                            <option value="Chicago">Chicago</option>
+                            <option value="Boston">Boston</option>
+                            <option value="Philadelphia">Philadelphia</option>
+                            <option value="Denver">Denver</option>
+                            <option value="St. Louis">St. Louis</option>
+                            <option value="Seattle">Seattle</option>
+                            <option value="Dallas">Dallas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-location">End Location</label>
+                        <select id="end-location">
+                            <option value="New York">New York</option>
+                            <option value="Chicago">Chicago</option>
+                            <option value="Boston">Boston</option>
+                            <option value="Philadelphia">Philadelphia</option>
+                            <option value="Denver">Denver</option>
+                            <option value="St. Louis">St. Louis</option>
+                            <option value="Seattle">Seattle</option>
+                            <option value="Dallas">Dallas</option>
+                        </select>
+                    </div>
+                    <button onclick="optimizeRoute()">Optimize Route</button>
+                    <div class="result" id="route-result"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Inventory Management</h2>
+                    <div class="form-group">
+                        <label for="demand">Annual Demand (units)</label>
+                        <input type="number" id="demand" value="1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="ordering-cost">Ordering Cost ($ per order)</label>
+                        <input type="number" id="ordering-cost" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="holding-cost">Holding Cost ($ per unit per year)</label>
+                        <input type="number" id="holding-cost" value="2">
+                    </div>
+                    <button onclick="calculateEOQ()">Calculate EOQ</button>
+                    <div class="result" id="eoq-result"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Demand Forecasting</h2>
+                    <div class="form-group">
+                        <label for="historical-data">Historical Data (comma separated)</label>
+                        <input type="text" id="historical-data" value="100,120,130,125,140">
+                    </div>
+                    <button onclick="forecastDemand()">Forecast Demand</button>
+                    <div class="result" id="forecast-result"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Create New Order</h2>
+                    <div class="form-group">
+                        <label for="product">Product</label>
+                        <select id="product">
+                            <option value="1">Laptop</option>
+                            <option value="2">Smartphone</option>
+                            <option value="3">Desk Chair</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <select id="destination">
+                            <option value="New York">New York</option>
+                            <option value="Chicago">Chicago</option>
+                            <option value="Boston">Boston</option>
+                            <option value="Philadelphia">Philadelphia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="0">Low</option>
+                            <option value="1">Medium</option>
+                            <option value="2">High</option>
+                        </select>
+                    </div>
+                    <button onclick="createOrder()">Create Order</button>
+                    <div class="result" id="order-result"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="orders" style="margin-top: 30px;">
+            <div class="card">
+                <h2>Order Management</h2>
+                <button onclick="loadOrders()">Refresh Orders</button>
+                <button onclick="processOrder()" style="background-color: var(--success);">Process Next Order</button>
+                <table id="orders-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Destination</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
