@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management - Supply Chain Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Supply Chain Optimizer</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="optimization.html">Optimization</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="inventory">
+            <h1>Inventory Management</h1>
+            <div class="dashboard">
+                <div class="card">
+                    <h2>Inventory Management (EOQ)</h2>
+                    <div class="form-group">
+                        <label for="demand">Annual Demand (units)</label>
+                        <input type="number" id="demand" value="1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="ordering-cost">Ordering Cost ($ per order)</label>
+                        <input type="number" id="ordering-cost" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="holding-cost">Holding Cost ($ per unit per year)</label>
+                        <input type="number" id="holding-cost" value="2">
+                    </div>
+                    <button onclick="calculateEOQ()">Calculate EOQ</button>
+                    <div class="result" id="eoq-result"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Demand Forecasting</h2>
+                    <div class="form-group">
+                        <label for="historical-data">Historical Data (comma separated)</label>
+                        <input type="text" id="historical-data" value="100,120,130,125,140">
+                    </div>
+                    <button onclick="forecastDemand()">Forecast Demand</button>
+                    <div class="result" id="forecast-result"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

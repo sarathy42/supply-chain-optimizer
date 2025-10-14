@@ -156,4 +156,8 @@ async function processOrder() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', loadOrders);
+document.addEventListener('DOMContentLoaded', () => {
+    if (document.getElementById('orders-table')) {
+        loadOrders();
+    }
+});

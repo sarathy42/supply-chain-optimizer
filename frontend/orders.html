@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management - Supply Chain Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Supply Chain Optimizer</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="optimization.html">Optimization</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="orders">
+            <h1>Order Management</h1>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Existing Orders</h2>
+                    <div class="button-group">
+                        <button onclick="loadOrders()">Refresh Orders</button>
+                        <button onclick="processOrder()" class="btn-success">Process Next Order</button>
+                    </div>
+                </div>
+                <table id="orders-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Destination</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Create New Order</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="product">Product</label>
+                        <select id="product">
+                            <option value="1">Laptop</option>
+                            <option value="2">Smartphone</option>
+                            <option value="3">Desk Chair</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <select id="destination">
+                            <option value="New York">New York</option>
+                            <option value="Chicago">Chicago</option>
+                            <option value="Boston">Boston</option>
+                            <option value="Philadelphia">Philadelphia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="0">Low</option>
+                            <option value="1">Medium</option>
+                            <option value="2">High</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="createOrder()">Create Order</button>
+                <div class="result" id="order-result"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
